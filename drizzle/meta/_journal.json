@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1772358539356,
+      "tag": "0000_previous_reaper",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1772360662680,
+      "tag": "0001_luxuriant_wild_child",
+      "breakpoints": true
+    }
+  ]
+}
