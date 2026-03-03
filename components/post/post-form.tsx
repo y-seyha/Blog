@@ -8,7 +8,7 @@ import { Button } from "../ui/button";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { startTransition, useTransition } from "react";
-import { createdPost } from "../../actions/post-actions";
+import { createdPost, updatePost } from "../../actions/post-actions";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
@@ -72,11 +72,19 @@ function PostForm({ isEditing, post }: PostFormProps) {
         formData.append("description", data.description);
         formData.append("content", data.content);
 
-        const res = await createdPost(formData);
-        console.log(res, "res");
+        let res;
+        if (isEditing && post) {
+          res = await updatePost(post.id, formData);
+        } else {
+          res = await createdPost(formData);
+        }
 
         if (res.success) {
-          toast("Post created successfully");
+          toast(
+            isEditing
+              ? "Post edited successfully"
+              : "Post created successfully",
+          );
           router.refresh();
           router.push("/");
         } else {

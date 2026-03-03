@@ -2,7 +2,7 @@ import Container from "@/components/layout/container";
 import PostForm from "@/components/post/post-form";
 import { auth } from "@/lib/auth";
 import { getPostBySlug } from "@/lib/db/query";
-import { redirect } from "next/dist/server/api-utils";
+import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
