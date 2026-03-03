@@ -7,7 +7,7 @@ import { slugify } from "@/lib/utils";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
-import { success } from "zod";
+
 
 export async function createdPost(formData: FormData) {
   try {
@@ -61,3 +61,4 @@ export async function createdPost(formData: FormData) {
     return { success: false, message: "Post Failed" };
   }
 }
+

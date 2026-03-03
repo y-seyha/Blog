@@ -29,9 +29,19 @@ const postSchema = z.object({
     .min(5, "Contetnt must be more than 3 characters long"),
 });
 
+interface PostFormProps {
+  isEditing?: boolean;
+  post?: {
+    id: number;
+    title: string;
+    description: string;
+    content: string;
+    slug: string;
+  };
+}
 type PostFormValues = z.infer<typeof postSchema>;
 
-function PostForm() {
+function PostForm({ isEditing, post }: PostFormProps) {
   const router = useRouter();
   const [isPending, setIsPending] = useTransition();
   const {
@@ -40,11 +50,18 @@ function PostForm() {
     formState: { errors },
   } = useForm<PostFormValues>({
     resolver: zodResolver(postSchema),
-    defaultValues: {
-      title: "",
-      description: "",
-      content: "",
-    },
+    defaultValues:
+      isEditing && post
+        ? {
+            title: post.title,
+            description: post.description,
+            content: post.content,
+          }
+        : {
+            title: "",
+            description: "",
+            content: "",
+          },
   });
 
   const onFormSubmit = async (data: PostFormValues) => {
@@ -55,15 +72,15 @@ function PostForm() {
         formData.append("description", data.description);
         formData.append("content", data.content);
 
-       const res = await createdPost(formData);
+        const res = await createdPost(formData);
         console.log(res, "res");
 
         if (res.success) {
           toast("Post created successfully");
           router.refresh();
           router.push("/");
-        }else{
-            toast(res.message)
+        } else {
+          toast(res.message);
         }
       } catch (e) {
         console.log(e);
@@ -119,7 +136,11 @@ function PostForm() {
         disabled={isPending}
         className="mt-5 w-full cursor-pointer"
       >
-        {isPending ? "Saving post..." : "Create Post"}
+        {isPending
+          ? "Saving post..."
+          : isEditing
+            ? "Update Post"
+            : "Create Post"}
       </Button>
     </form>
   );
