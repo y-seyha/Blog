@@ -1,5 +1,5 @@
 function EditPostPage() {
-  return <div>EditPostPage</div>;
+  return <div>Slug</div>;
 }
 
 export default EditPostPage;

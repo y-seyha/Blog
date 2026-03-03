@@ -7,7 +7,10 @@ import { Textarea } from "../ui/textarea";
 import { Button } from "../ui/button";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTransition } from "react";
+import { startTransition, useTransition } from "react";
+import { createdPost } from "../../actions/post-actions";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 const postSchema = z.object({
   title: z
@@ -29,6 +32,7 @@ const postSchema = z.object({
 type PostFormValues = z.infer<typeof postSchema>;
 
 function PostForm() {
+  const router = useRouter();
   const [isPending, setIsPending] = useTransition();
   const {
     register,
@@ -44,13 +48,34 @@ function PostForm() {
   });
 
   const onFormSubmit = async (data: PostFormValues) => {
-    console.log(data);
+    startTransition(async () => {
+      try {
+        const formData = new FormData();
+        formData.append("title", data.title);
+        formData.append("description", data.description);
+        formData.append("content", data.content);
+
+       const res = await createdPost(formData);
+        console.log(res, "res");
+
+        if (res.success) {
+          toast("Post created successfully");
+          router.refresh();
+          router.push("/");
+        }else{
+            toast(res.message)
+        }
+      } catch (e) {
+        console.log(e);
+        toast("Failed to create post. Please try again");
+      }
+    });
   };
 
   return (
     <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-6">
       <div className="space-y-2">
-        <Label htmlFor="title ">title</Label>
+        <Label htmlFor="title ">Title</Label>
         <Input
           id="title"
           placeholder="Enter post title"

@@ -7,15 +7,13 @@ function CreatePostPage() {
       <div className="max-w-4xl mx-auto">
         <Card>
           <CardHeader>
-            <CardTitle className="text-4xl font-bold">
+            <CardTitle className="pl-6 text-4xl font-bold mb-5">
               Create New Post
             </CardTitle>
 
             <CardContent>
-            <PostForm/>
+              <PostForm />
             </CardContent>
-
-            
           </CardHeader>
         </Card>
       </div>
